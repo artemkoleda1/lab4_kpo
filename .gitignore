@@ -1,0 +1,15 @@
+# .NET / C# build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+
+# macOS & local artifacts
+.DS_Store
+.local/
+Data/ration.xml
+*.pdf
+!docs/*.pdf
