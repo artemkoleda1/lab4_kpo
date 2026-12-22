@@ -1,0 +1,253 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:Presentation.Models"
+        x:Class="Presentation.MainWindow"
+        Title="Daily Meal Planner — Планировщик рациона (RationMaker)"
+        Width="1220" Height="780"
+        MinWidth="980" MinHeight="640"
+        Background="#F4F6F9">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="14">
+        <!-- TOP BAR: User Data & Recommended Daily Calorie Intake -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="14,10"
+                BorderBrush="#DCE2EC" BorderThickness="1" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,18,0">
+                    <TextBlock Text="Данные пользователя" FontSize="15" FontWeight="SemiBold" Foreground="#1B3A57"/>
+                    <TextBlock Text="Расчёт суточной нормы (BMR × ARM)" FontSize="11.5" Foreground="#6B7280"/>
+                </StackPanel>
+
+                <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,14,4" VerticalAlignment="Center">
+                        <TextBlock Text="Вес (кг):" VerticalAlignment="Center" FontSize="13"/>
+                        <NumericUpDown x:Name="WeightInput" Width="110" Minimum="20" Maximum="300" Increment="1" FormatString="0.#"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,14,4" VerticalAlignment="Center">
+                        <TextBlock Text="Рост (см):" VerticalAlignment="Center" FontSize="13"/>
+                        <NumericUpDown x:Name="HeightInput" Width="110" Minimum="50" Maximum="250" Increment="1" FormatString="0.#"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,14,4" VerticalAlignment="Center">
+                        <TextBlock Text="Возраст:" VerticalAlignment="Center" FontSize="13"/>
+                        <NumericUpDown x:Name="AgeInput" Width="100" Minimum="5" Maximum="120" Increment="1" FormatString="0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,10,4" VerticalAlignment="Center">
+                        <TextBlock Text="Активность:" VerticalAlignment="Center" FontSize="13"/>
+                        <ComboBox x:Name="ActivityCombo" Width="215"/>
+                    </StackPanel>
+                </WrapPanel>
+
+                <Border Grid.Column="2" Background="#EBF5FF" BorderBrush="#B6D6F8" BorderThickness="1"
+                        CornerRadius="8" Padding="14,6" VerticalAlignment="Center">
+                    <StackPanel HorizontalAlignment="Right">
+                        <TextBlock Text="Суточная норма" FontSize="11" Foreground="#3B6998" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="RecommendedCaloriesText" Text="2115 ккал" FontSize="18" FontWeight="Bold"
+                                   Foreground="#1B4F72" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- MAIN 3-COLUMN WORKSPACE -->
+        <Grid Grid.Row="1" ColumnDefinitions="1.15*,12,1.15*,12,1*">
+
+            <!-- LEFT COLUMN: Product Catalog -->
+            <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="12"
+                    BorderBrush="#DCE2EC" BorderThickness="1">
+                <Grid RowDefinitions="Auto,Auto,*,Auto">
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <TextBlock Text="Каталог продуктов" FontSize="15" FontWeight="SemiBold" Foreground="#1B3A57"/>
+                        <TextBlock x:Name="CatalogStatsText" Text="" FontSize="11.5" Foreground="#6B7280"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <TextBox Grid.Row="1" x:Name="SearchBox" Watermark="Поиск продукта по названию..."
+                             Margin="0,0,0,8"/>
+
+                    <TreeView Grid.Row="2" x:Name="CatalogTree"
+                              BorderBrush="#E5E9F0" BorderThickness="1" CornerRadius="6"
+                              Background="#FAFBFD"
+                              SelectionMode="Single">
+                        <TreeView.Styles>
+                            <Style Selector="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                            </Style>
+                        </TreeView.Styles>
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate DataType="models:CatalogNode" ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,1">
+                                    <TextBlock Text="{Binding Badge}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Title}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+
+                    <StackPanel Grid.Row="3" Spacing="6" Margin="0,10,0,0">
+                        <Button x:Name="AddToRationBtn" Content="Добавить в рацион → (или перетащите)"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#2563EB" Foreground="White" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="*,6,*,6,*">
+                            <Button Grid.Column="0" x:Name="AddCategoryBtn" Content="+ Категория"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12"/>
+                            <Button Grid.Column="2" x:Name="AddProductBtn" Content="+ Продукт"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12"/>
+                            <Button Grid.Column="4" x:Name="DeleteCatalogItemBtn" Content="Удалить"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- MIDDLE COLUMN: Daily Ration -->
+            <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="12"
+                    BorderBrush="#DCE2EC" BorderThickness="1">
+                <Grid RowDefinitions="Auto,Auto,*,Auto">
+                    <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                        <TextBlock Text="Дневной рацион" FontSize="15" FontWeight="SemiBold" Foreground="#1B3A57"/>
+                        <TextBlock Text="Drag &amp; Drop сюда" FontSize="11.5" Foreground="#6B7280"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                        <TextBlock Text="Целевой приём пищи:" VerticalAlignment="Center" FontSize="12.5" Foreground="#4B5563"/>
+                        <ComboBox x:Name="TargetMealCombo" MinWidth="160"/>
+                    </StackPanel>
+
+                    <TreeView Grid.Row="2" x:Name="RationTree"
+                              BorderBrush="#E5E9F0" BorderThickness="1" CornerRadius="6"
+                              Background="#FAFBFD"
+                              SelectionMode="Single">
+                        <TreeView.Styles>
+                            <Style Selector="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                            </Style>
+                        </TreeView.Styles>
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate DataType="models:RationNode" ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,1">
+                                    <TextBlock Text="{Binding Badge}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Title}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="11.5" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+
+                    <Grid Grid.Row="3" ColumnDefinitions="*,8,*" Margin="0,10,0,0">
+                        <Button Grid.Column="0" x:Name="AddMealBtn" Content="+ Приём пищи"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <Button Grid.Column="2" x:Name="RemoveRationItemBtn" Content="Удалить выбранное"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT COLUMN: Nutrition Details (КБЖУ), Weight Slider, Progress Bars & Export -->
+            <Border Grid.Column="4" Background="White" CornerRadius="10" Padding="14"
+                    BorderBrush="#DCE2EC" BorderThickness="1">
+                <Grid RowDefinitions="Auto,Auto,*,Auto">
+                    <!-- Selected Product КБЖУ Card -->
+                    <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                            CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="КБЖУ выбранного продукта" FontSize="14" FontWeight="SemiBold" Foreground="#1B3A57"/>
+                            <TextBlock x:Name="SelectedProductNameText" Text="Выберите продукт в каталоге или рационе"
+                                       FontSize="13.5" FontWeight="Bold" Foreground="#111827" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="SelectedProductSourceText" Text="—" FontSize="11.5" Foreground="#6B7280"/>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Белки:" FontSize="13" Foreground="#374151"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="ProteinValText" Text="0 г" FontSize="13" FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Жиры:" FontSize="13" Foreground="#374151" Margin="0,3,0,0"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="FatsValText" Text="0 г" FontSize="13" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Углеводы:" FontSize="13" Foreground="#374151" Margin="0,3,0,0"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CarbsValText" Text="0 г" FontSize="13" FontWeight="SemiBold" Margin="0,3,0,0"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Калории:" FontSize="13" Foreground="#374151" Margin="0,3,0,0"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CaloriesValText" Text="0 ккал" FontSize="13.5" FontWeight="Bold" Foreground="#2563EB" Margin="0,3,0,0"/>
+
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Вес (грамм):" FontSize="13" Foreground="#374151" Margin="0,3,0,0"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="WeightValText" Text="100 г" FontSize="13" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                            </Grid>
+
+                            <Separator Margin="0,6"/>
+
+                            <StackPanel Spacing="4">
+                                <DockPanel>
+                                    <TextBlock Text="Изменить вес (г):" FontSize="12.5" VerticalAlignment="Center"/>
+                                    <NumericUpDown x:Name="ProductWeightInput" Width="110" Minimum="0" Maximum="5000"
+                                                   Increment="10" Value="100" FormatString="0" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <Slider x:Name="ProductWeightSlider" Minimum="0" Maximum="1000" Value="100"
+                                        TickFrequency="50" IsSnapToTickEnabled="False"/>
+                                <DockPanel>
+                                    <TextBlock Text="0 г" FontSize="10.5" Foreground="#9CA3AF"/>
+                                    <TextBlock Text="500 г" FontSize="10.5" Foreground="#9CA3AF" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="1000 г" FontSize="10.5" Foreground="#9CA3AF" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Daily Calories Progress Bars -->
+                    <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                            CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Итоги за день" FontSize="14" FontWeight="SemiBold" Foreground="#1B3A57"/>
+
+                            <StackPanel Spacing="3">
+                                <DockPanel>
+                                    <TextBlock Text="Суточная норма (ккал):" FontSize="12.5"/>
+                                    <TextBlock x:Name="NormBarLabel" Text="2115" FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <ProgressBar x:Name="NormProgressBar" Minimum="0" Maximum="3000" Value="2115"
+                                             Height="14" Foreground="#3B82F6"/>
+                            </StackPanel>
+
+                            <StackPanel Spacing="3">
+                                <DockPanel>
+                                    <TextBlock Text="Калорийность рациона (ккал):" FontSize="12.5"/>
+                                    <TextBlock x:Name="RationBarLabel" Text="0" FontSize="12.5" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <ProgressBar x:Name="RationProgressBar" Minimum="0" Maximum="3000" Value="0"
+                                             Height="14" Foreground="#16A34A"/>
+                            </StackPanel>
+
+                            <TextBlock x:Name="DailyMacrosText"
+                                       Text="Б: 0 г  |  Ж: 0 г  |  У: 0 г  |  Вес: 0 г"
+                                       FontSize="12" Foreground="#374151" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="CalorieStatusText"
+                                       Text="Осталось до нормы: 2115 ккал"
+                                       FontSize="12" FontWeight="SemiBold" Foreground="#15803D" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Panel Grid.Row="2"/>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Grid.Row="3" Spacing="8">
+                        <Button x:Name="ExportPdfBtn" Content="Сохранить рацион (PDF)"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#15803D" Foreground="White" FontWeight="SemiBold"/>
+                        <Grid ColumnDefinitions="*,8,*">
+                            <Button Grid.Column="0" x:Name="ExportXmlBtn" Content="Экспорт XML"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12.5"/>
+                            <Button Grid.Column="2" x:Name="ImportXmlBtn" Content="Загрузить XML"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12.5"/>
+                        </Grid>
+                        <Button x:Name="ClearRationBtn" Content="Очистить рацион"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Background="#FEE2E2" Foreground="#991B1B" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- STATUS BAR -->
+        <TextBlock Grid.Row="2" x:Name="StatusText" Text="Готово к работе." FontSize="12"
+                   Foreground="#4B5563" Margin="4,8,4,0"/>
+    </Grid>
+</Window>
