@@ -31,7 +31,6 @@ public partial class MainWindow : Window
     private Product? _activeProduct;
     private string? _activeRationMealName;
 
-    // Drag & Drop tracking
     private Point? _dragStartPoint;
     private Product? _dragCandidateProduct;
 
@@ -54,40 +53,33 @@ public partial class MainWindow : Window
 
     private void WireEvents()
     {
-        // User Profile inputs
         WeightInput.ValueChanged += (_, _) => OnUserProfileChanged();
         HeightInput.ValueChanged += (_, _) => OnUserProfileChanged();
         AgeInput.ValueChanged += (_, _) => OnUserProfileChanged();
         ActivityCombo.SelectionChanged += (_, _) => OnUserProfileChanged();
 
-        // Catalog search & selection
         SearchBox.TextChanged += (_, _) => LoadCatalogTree(SearchBox.Text);
         CatalogTree.SelectionChanged += (_, _) => OnCatalogSelectionChanged();
         CatalogTree.DoubleTapped += (_, _) => AddSelectedCatalogProductToRation();
 
-        // Drag from CatalogTree
         CatalogTree.PointerPressed += OnCatalogPointerPressed;
         CatalogTree.PointerMoved += OnCatalogPointerMoved;
         CatalogTree.PointerReleased += (_, _) => { _dragStartPoint = null; _dragCandidateProduct = null; };
 
-        // Drop onto RationTree
         DragDrop.SetAllowDrop(RationTree, true);
         RationTree.AddHandler(DragDrop.DragOverEvent, OnRationDragOver);
         RationTree.AddHandler(DragDrop.DropEvent, OnRationDrop);
         RationTree.SelectionChanged += (_, _) => OnRationSelectionChanged();
 
-        // Catalog CRUD buttons
         AddToRationBtn.Click += (_, _) => AddSelectedCatalogProductToRation();
         AddCategoryBtn.Click += async (_, _) => await OnAddCategoryAsync();
         AddProductBtn.Click += async (_, _) => await OnAddProductAsync();
         DeleteCatalogItemBtn.Click += async (_, _) => await OnDeleteCatalogItemAsync();
 
-        // Ration buttons
         AddMealBtn.Click += async (_, _) => await OnAddMealTimeAsync();
         RemoveRationItemBtn.Click += async (_, _) => await OnRemoveRationItemAsync();
         ClearRationBtn.Click += (_, _) => OnClearRation();
 
-        // Weight controls
         ProductWeightSlider.PropertyChanged += (_, e) =>
         {
             if (e.Property == Slider.ValueProperty && !_suppressWeightEvents)
@@ -99,7 +91,6 @@ public partial class MainWindow : Window
                 OnWeightChanged((double)ProductWeightInput.Value.Value);
         };
 
-        // Export / Import buttons
         ExportPdfBtn.Click += async (_, _) => await OnExportPdfAsync();
         ExportXmlBtn.Click += async (_, _) => await OnExportXmlAsync();
         ImportXmlBtn.Click += async (_, _) => await OnImportXmlAsync();
@@ -438,7 +429,6 @@ public partial class MainWindow : Window
         SetStatus($"Добавлено: «{node.Product.Name}» ({weight:0.#} г) → {targetMeal}.");
     }
 
-    // Drag & Drop handlers
     private void OnCatalogPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(CatalogTree).Properties.IsLeftButtonPressed)
@@ -515,7 +505,6 @@ public partial class MainWindow : Window
         e.Handled = true;
     }
 
-    // Catalog CRUD
     private async Task OnAddCategoryAsync()
     {
         var input = await PromptDialogs.ShowAddCategoryAsync(this);
@@ -589,7 +578,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // Ration CRUD
     private async Task OnAddMealTimeAsync()
     {
         var mealName = await PromptDialogs.ShowAddMealTimeAsync(this);
@@ -659,7 +647,6 @@ public partial class MainWindow : Window
         SetStatus("Дневной рацион очищен.");
     }
 
-    // Export / Import
     private async Task OnExportPdfAsync()
     {
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions

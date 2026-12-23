@@ -3,9 +3,6 @@ using DataObjects;
 
 namespace ServiceAction;
 
-// Implementation of IService interface.
-// ** Facade pattern
-// ** Repository pattern
 public class Service : IService
 {
     private readonly ICategoryDao _categoryDao;
@@ -24,7 +21,6 @@ public class Service : IService
         _rationDao = rationDao;
     }
 
-    // Category Services
     public List<Category> GetCategories() => _categoryDao.GetCategories();
 
     public Category? GetCategoryByProduct(string productName) =>
@@ -42,7 +38,6 @@ public class Service : IService
     public void DeleteCategory(string categoryName) =>
         _categoryDao.DeleteCategory(categoryName);
 
-    // Product Services
     public Product? GetProduct(string productName) =>
         _productDao.GetProduct(productName);
 
@@ -67,7 +62,6 @@ public class Service : IService
     public void DeleteProduct(string categoryName, string productName) =>
         _productDao.DeleteProduct(categoryName, productName);
 
-    // Ration Services
     public DailyRation GetRation() => _rationDao.GetRation();
 
     public Product? GetMealTimeProduct(string mealtimeName, string productName) =>
@@ -101,7 +95,6 @@ public class Service : IService
 
     public void ClearRation() => _rationDao.ClearRation();
 
-    // User Profile & Calculations
     public UserProfile GetUserProfile() => _rationDao.GetUserProfile();
 
     public void SaveUserProfile(UserProfile profile)
@@ -116,7 +109,6 @@ public class Service : IService
         return profile.DailyCaloriesRate;
     }
 
-    // Export / Import Services
     public void ExportRationToPdf(string filePath)
     {
         var ration = _rationDao.GetRation();

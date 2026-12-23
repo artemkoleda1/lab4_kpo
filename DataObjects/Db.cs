@@ -4,10 +4,6 @@ using BusinessObjects;
 
 namespace DataObjects;
 
-/// <summary>
-/// Central XML data source manager for the Data Access Layer.
-/// Handles reading/writing the product catalog (products.xml) and daily ration data.
-/// </summary>
 public sealed class Db
 {
     private static readonly Lazy<Db> _instance = new(() => new Db());
@@ -42,7 +38,6 @@ public sealed class Db
         if (!string.IsNullOrWhiteSpace(explicitPath))
             return Path.GetFullPath(explicitPath);
 
-        // Prefer workspace/project Data/products.xml when running via dotnet run so edits persist
         var searchRoots = new[]
         {
             Directory.GetCurrentDirectory(),
@@ -66,7 +61,6 @@ public sealed class Db
             }
         }
 
-        // Default fallback location (creates Data directory if needed)
         var fallback = Path.Combine(Directory.GetCurrentDirectory(), "Data", "products.xml");
         Directory.CreateDirectory(Path.GetDirectoryName(fallback)!);
         return fallback;
@@ -155,7 +149,6 @@ public sealed class Db
                 }
                 catch
                 {
-                    // Fallback to fresh ration if saved XML is corrupted
                 }
             }
 

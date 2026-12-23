@@ -2,9 +2,6 @@ using BusinessObjects.BusinessRules;
 
 namespace BusinessObjects;
 
-/// <summary>
-/// Base class for all domain business objects with a built-in validation rule engine.
-/// </summary>
 public abstract class BusinessObject
 {
     private readonly List<BusinessRule> _rules = new();
@@ -17,9 +14,6 @@ public abstract class BusinessObject
         _rules.Add(rule);
     }
 
-    /// <summary>
-    /// Validates all registered business rules and populates <see cref="Errors"/>.
-    /// </summary>
     public virtual bool IsValid()
     {
         _errors.Clear();
@@ -37,9 +31,6 @@ public abstract class BusinessObject
         return valid;
     }
 
-    /// <summary>
-    /// Throws <see cref="InvalidOperationException"/> with all validation messages if invalid.
-    /// </summary>
     public void EnsureValid()
     {
         if (!IsValid())

@@ -27,9 +27,6 @@ internal static class Program
     {
         Console.WriteLine("=== RationMaker 4-Layer Architecture Verification ===\n");
 
-        // -----------------------------------------------------------------
-        // PART 1: Business Layer (BusinessObjects & BusinessRules)
-        // -----------------------------------------------------------------
         var validUser = new UserProfile(weight: 75, height: 170, age: 30, activity: ActivityLevel.Normal);
         Assert(validUser.IsValid(), "Part 1: Valid UserProfile passes BusinessRules");
         Assert(Math.Abs(validUser.DailyCaloriesRate - 2114.58) < 0.1,
@@ -50,9 +47,6 @@ internal static class Program
         Assert(Math.Abs(orangeJuice.TotalCalories - 112.5) < 0.01 && Math.Abs(orangeJuice.TotalCarbs - 26.0) < 0.01,
             "Part 1: Product Total* dynamically scales by weight (250g)");
 
-        // -----------------------------------------------------------------
-        // PART 2 & 3: Data Access Layer + Service Layer on isolated temp copy
-        // -----------------------------------------------------------------
         var tempDir = Path.Combine(Path.GetTempPath(), $"rationmaker_test_{Guid.NewGuid():N}");
         Directory.CreateDirectory(tempDir);
         try
@@ -79,7 +73,6 @@ internal static class Program
             var searchResults = service.SearchProducts("сок");
             Assert(searchResults.Count > 0, $"Part 3: SearchProducts('сок') found {searchResults.Count} products");
 
-            // Catalog CRUD + XML persistence roundtrip
             service.AddCategory(new Category("Тестовая категория", "Описание"));
             service.AddProduct("Тестовая категория", new Product("Тестовый батончик", 100, 20, 8, 30, 272));
 
@@ -92,7 +85,6 @@ internal static class Program
             service.DeleteCategory("Тестовая категория");
             Assert(service.GetProduct("Тестовый батончик") is null, "Part 2/3: Catalog DeleteProduct/DeleteCategory works");
 
-            // Daily Ration workflow
             var ration = service.GetRation();
             Assert(ration.MealTimes.Count == 3, "Part 1/3: Default DailyRation has 3 meals (Завтрак, Обед, Ужин)");
 
@@ -106,13 +98,11 @@ internal static class Program
             Assert(updatedAvocado is not null && Math.Abs(updatedAvocado.Gramms - 200) < 0.01,
                 "Part 3: UpdateProductWeight updates product weight and totals");
 
-            // XML Export + Import
             var exportedXml = Path.Combine(tempDir, "exported_ration.xml");
             service.ExportRationToXml(exportedXml);
             Assert(File.Exists(exportedXml) && new FileInfo(exportedXml).Length > 100,
                 "Part 2/3: ExportRationToXml writes non-empty XML");
 
-            // PDF Export (QuestPDF with Cyrillic)
             var exportedPdf = Path.Combine(tempDir, "exported_ration.pdf");
             service.ExportRationToPdf(exportedPdf);
             var pdfBytes = File.ReadAllBytes(exportedPdf);

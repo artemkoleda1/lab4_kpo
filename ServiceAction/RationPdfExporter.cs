@@ -5,9 +5,6 @@ using QuestPDF.Infrastructure;
 
 namespace ServiceAction;
 
-/// <summary>
-/// Exports a <see cref="DailyRation"/> report to a formatted PDF document with Cyrillic support.
-/// </summary>
 public static class RationPdfExporter
 {
     static RationPdfExporter()
@@ -49,7 +46,6 @@ public static class RationPdfExporter
                 {
                     col.Spacing(14);
 
-                    // Summary cards: User Data + Daily Nutrition Totals
                     col.Item().Row(row =>
                     {
                         row.Spacing(12);
@@ -84,7 +80,6 @@ public static class RationPdfExporter
                             });
                     });
 
-                    // Meal sections
                     foreach (var meal in ration.MealTimes)
                     {
                         col.Item().Column(mealCol =>
@@ -152,7 +147,6 @@ public static class RationPdfExporter
                         });
                     }
 
-                    // Final Total bar
                     col.Item().PaddingTop(6).BorderTop(1.5f).BorderColor(Colors.Blue.Darken2)
                         .PaddingTop(8).Row(r =>
                         {

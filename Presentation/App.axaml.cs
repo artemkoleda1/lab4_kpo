@@ -16,7 +16,6 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Presentation Layer communicates exclusively through IService (Service Layer)
             IService service = new Service();
             desktop.MainWindow = new MainWindow(service);
         }

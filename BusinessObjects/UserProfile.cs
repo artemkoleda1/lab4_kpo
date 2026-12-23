@@ -2,9 +2,6 @@ using BusinessObjects.BusinessRules;
 
 namespace BusinessObjects;
 
-/// <summary>
-/// Represents the user's body metrics and calculates personal daily calorie intake.
-/// </summary>
 public class UserProfile : BusinessObject
 {
     public double Weight { get; set; } = 75;
@@ -33,20 +30,10 @@ public class UserProfile : BusinessObject
         AddRule(new ValidateRange(nameof(Age), 5, 120, "Возраст должен быть от 5 до 120 лет."));
     }
 
-    /// <summary>
-    /// Basal Metabolic Rate (Harris-Benedict formula specified in Part 1).
-    /// </summary>
     public double Bmr => 447.593 + 9.247 * Weight + 3.098 * Height - 4.330 * Age;
 
-    /// <summary>
-    /// Active Metabolic Rate multiplier.
-    /// </summary>
     public double Arm => Activity.GetArmMultiplier();
 
-    /// <summary>
-    /// Daily recommended calories intake (BMR * ARM).
-    /// Matches the Harris-Benedict formula and reference screenshots (e.g., 75kg/170cm/30yo/Normal -> 2114.58 kcal).
-    /// </summary>
     public double DailyCaloriesRate => Math.Max(0, Bmr * Arm);
 
     public UserProfile Clone() => new(Weight, Height, Age, Activity);

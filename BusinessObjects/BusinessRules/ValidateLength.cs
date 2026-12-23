@@ -1,8 +1,5 @@
 namespace BusinessObjects.BusinessRules;
 
-/// <summary>
-/// Validates that a string property's length is within [Min, Max].
-/// </summary>
 public class ValidateLength : BusinessRule
 {
     public int Min { get; }

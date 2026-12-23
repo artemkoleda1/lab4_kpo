@@ -2,9 +2,6 @@ using BusinessObjects.BusinessRules;
 
 namespace BusinessObjects;
 
-/// <summary>
-/// Food category containing a list of products.
-/// </summary>
 public class Category : BusinessObject
 {
     public string Name { get; set; } = string.Empty;

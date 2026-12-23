@@ -2,27 +2,18 @@ using BusinessObjects.BusinessRules;
 
 namespace BusinessObjects;
 
-/// <summary>
-/// Food product domain object. Nutritional fields (Protein, Fats, Carbs, Calories)
-/// are stored per 100 grams, while Total* properties compute values for the current Gramms weight.
-/// </summary>
 public class Product : BusinessObject
 {
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>Current portion weight in grams (100g by default).</summary>
     public double Gramms { get; set; } = 100;
 
-    /// <summary>Protein per 100g.</summary>
     public double Protein { get; set; }
 
-    /// <summary>Fats per 100g.</summary>
     public double Fats { get; set; }
 
-    /// <summary>Carbohydrates per 100g.</summary>
     public double Carbs { get; set; }
 
-    /// <summary>Calories (kcal) per 100g.</summary>
     public double Calories { get; set; }
 
     public double TotalProtein => Math.Round(Protein * Gramms / 100.0, 2);

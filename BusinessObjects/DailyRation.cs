@@ -1,8 +1,5 @@
 namespace BusinessObjects;
 
-/// <summary>
-/// Represents a user's daily meal plan consisting of mealtimes (default: Завтрак, Обед, Ужин).
-/// </summary>
 public class DailyRation : BusinessObject
 {
     public DateTime Date { get; set; } = DateTime.Today;

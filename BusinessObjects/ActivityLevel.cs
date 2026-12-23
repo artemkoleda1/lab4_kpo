@@ -1,8 +1,5 @@
 namespace BusinessObjects;
 
-/// <summary>
-/// Daily physical activity levels and their ARM multipliers.
-/// </summary>
 public enum ActivityLevel
 {
     Low,

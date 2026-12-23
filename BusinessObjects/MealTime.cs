@@ -2,9 +2,6 @@ using BusinessObjects.BusinessRules;
 
 namespace BusinessObjects;
 
-/// <summary>
-/// Represents a single mealtime (e.g., Завтрак, Обед, Ужин) and its set of food products.
-/// </summary>
 public class MealTime : BusinessObject
 {
     public string Name { get; set; } = string.Empty;

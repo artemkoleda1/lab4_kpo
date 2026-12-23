@@ -2,9 +2,6 @@ using System.Reflection;
 
 namespace BusinessObjects.BusinessRules;
 
-/// <summary>
-/// Base abstract business validation rule.
-/// </summary>
 public abstract class BusinessRule
 {
     public string Property { get; }

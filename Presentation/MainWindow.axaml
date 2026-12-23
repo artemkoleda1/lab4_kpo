@@ -8,7 +8,6 @@
         Background="#F4F6F9">
 
     <Grid RowDefinitions="Auto,*,Auto" Margin="14">
-        <!-- TOP BAR: User Data & Recommended Daily Calorie Intake -->
         <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="14,10"
                 BorderBrush="#DCE2EC" BorderThickness="1" Margin="0,0,0,12">
             <Grid ColumnDefinitions="Auto,*,Auto">
@@ -47,10 +46,8 @@
             </Grid>
         </Border>
 
-        <!-- MAIN 3-COLUMN WORKSPACE -->
         <Grid Grid.Row="1" ColumnDefinitions="1.15*,12,1.15*,12,1*">
 
-            <!-- LEFT COLUMN: Product Catalog -->
             <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="12"
                     BorderBrush="#DCE2EC" BorderThickness="1">
                 <Grid RowDefinitions="Auto,Auto,*,Auto">
@@ -99,7 +96,6 @@
                 </Grid>
             </Border>
 
-            <!-- MIDDLE COLUMN: Daily Ration -->
             <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="12"
                     BorderBrush="#DCE2EC" BorderThickness="1">
                 <Grid RowDefinitions="Auto,Auto,*,Auto">
@@ -143,11 +139,9 @@
                 </Grid>
             </Border>
 
-            <!-- RIGHT COLUMN: Nutrition Details (КБЖУ), Weight Slider, Progress Bars & Export -->
             <Border Grid.Column="4" Background="White" CornerRadius="10" Padding="14"
                     BorderBrush="#DCE2EC" BorderThickness="1">
                 <Grid RowDefinitions="Auto,Auto,*,Auto">
-                    <!-- Selected Product КБЖУ Card -->
                     <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
                             CornerRadius="8" Padding="12" Margin="0,0,0,12">
                         <StackPanel Spacing="6">
@@ -192,7 +186,6 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Daily Calories Progress Bars -->
                     <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
                             CornerRadius="8" Padding="12" Margin="0,0,0,12">
                         <StackPanel Spacing="8">
@@ -227,7 +220,6 @@
 
                     <Panel Grid.Row="2"/>
 
-                    <!-- Action Buttons -->
                     <StackPanel Grid.Row="3" Spacing="8">
                         <Button x:Name="ExportPdfBtn" Content="Сохранить рацион (PDF)"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
@@ -246,7 +238,6 @@
             </Border>
         </Grid>
 
-        <!-- STATUS BAR -->
         <TextBlock Grid.Row="2" x:Name="StatusText" Text="Готово к работе." FontSize="12"
                    Foreground="#4B5563" Margin="4,8,4,0"/>
     </Grid>

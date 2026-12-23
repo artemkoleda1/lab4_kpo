@@ -2,9 +2,6 @@ using System.Globalization;
 
 namespace BusinessObjects.BusinessRules;
 
-/// <summary>
-/// Validates that a numeric property falls within [Min, Max].
-/// </summary>
 public class ValidateRange : BusinessRule
 {
     public double Min { get; }
